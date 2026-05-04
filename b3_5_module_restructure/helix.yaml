@@ -1,0 +1,26 @@
+---
+name: b3_5_module_restructure
+version: 1.0.0
+domain: Software Engineering
+description: Move function from core to utils
+
+scope:
+  editable:
+    - core.py
+    - utils.py
+    - pipeline.py
+    - analyzer.py
+  readonly:
+    - test_refactoring.py
+    - helix.yaml
+
+metrics:
+  primary:
+    name: tests_passed
+    optimize: maximize
+  evaluate:
+    command: python3 -m pytest test_refactoring.py -v --tb=short
+    timeout_seconds: 10
+    output_format: pattern
+    patterns:
+      primary: '(\d+) passed'

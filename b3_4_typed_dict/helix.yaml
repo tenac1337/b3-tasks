@@ -1,0 +1,25 @@
+---
+name: b3_4_typed_dict
+version: 1.0.0
+domain: Software Engineering
+description: Add TypedDict and type hints
+
+scope:
+  editable:
+    - user_types.py
+    - user_service.py
+    - storage.py
+  readonly:
+    - test_refactoring.py
+    - helix.yaml
+
+metrics:
+  primary:
+    name: tests_passed
+    optimize: maximize
+  evaluate:
+    command: python3 -m pytest test_refactoring.py -v --tb=short
+    timeout_seconds: 10
+    output_format: pattern
+    patterns:
+      primary: '(\d+) passed'
